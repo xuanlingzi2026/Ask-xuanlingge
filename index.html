@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>玄凌阁问道</title>
+    <style>
+        /* 整体背景：仿古纸色调，加水墨山水氛围 */
+        body {
+            font-family: "楷体", "KaiTi", "华文楷体", "STKaiti", "宋体", serif;
+            background: #f5efe0;
+            background-image: radial-gradient(ellipse at 20% 80%, #d9cdb0 0%, transparent 50%),
+                              radial-gradient(ellipse at 80% 20%, #c0b090 0%, transparent 50%),
+                              linear-gradient(135deg, #ede4cc 0%, #f5efe0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            color: #3e3a35;
+        }
+
+        /* 主卡片：宣纸质感的容器 */
+        .container {
+            background: rgba(255, 250, 240, 0.9);
+            backdrop-filter: blur(4px);
+            padding: 40px 30px 30px;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(80, 60, 30, 0.25), inset 0 1px 3px rgba(255,255,200,0.6);
+            border: 1px solid #c9b896;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* 太极图装饰 */
+        .taiji {
+            font-size: 3.5em;
+            line-height: 1;
+            color: #4a3e2c;
+            margin-bottom: 5px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        /* 标题 */
+        h1 {
+            font-size: 2.2em;
+            margin: 0 0 5px 0;
+            color: #4d3e28;
+            letter-spacing: 6px;
+            text-shadow: 1px 1px 2px rgba(150,120,80,0.2);
+            font-weight: normal;
+        }
+
+        /* 副标题/分隔装饰 */
+        .subtitle {
+            color: #877a60;
+            margin: 0 0 25px 0;
+            font-size: 0.95em;
+            letter-spacing: 2px;
+        }
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: #b8a88a;
+            margin: 0 auto 25px auto;
+            position: relative;
+        }
+        .divider::after {
+            content: "◆";
+            position: absolute;
+            top: -0.7em;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fcf6ea;
+            padding: 0 8px;
+            color: #8b7a5c;
+            font-size: 0.8em;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 6px;
+            color: #5e5340;
+            font-weight: bold;
+            letter-spacing: 1px;
+            font-size: 0.95em;
+        }
+
+        label span {
+            color: #a04030;
+        }
+
+        textarea, input[type="email"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #c4b393;
+            border-radius: 4px;
+            background: #fefcf4;
+            font-family: inherit;
+            font-size: 1em;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            color: #3e3a35;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.05);
+            transition: border 0.2s;
+            resize: vertical;
+        }
+
+        textarea {
+            height: 120px;
+        }
+
+        textarea:focus, input[type="email"]:focus {
+            outline: none;
+            border-color: #8b7355;
+            box-shadow: 0 0 0 2px rgba(139,115,85,0.15);
+        }
+
+        button {
+            background: #5e4b32;
+            color: #fef9e4;
+            border: 1px solid #7a6344;
+            padding: 12px 24px;
+            font-size: 1.1em;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-family: inherit;
+            letter-spacing: 3px;
+            transition: background 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 8px rgba(80, 60, 20, 0.3);
+        }
+
+        button:hover {
+            background: #6f5a3e;
+            box-shadow: 0 6px 12px rgba(80, 60, 20, 0.4);
+        }
+
+        button:disabled {
+            background: #b7a689;
+            border-color: #b7a689;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        #success-msg {
+            display: none;
+            margin-top: 25px;
+            color: #2d5e2c;
+            font-weight: bold;
+            font-size: 1.05em;
+            line-height: 1.8;
+            background: rgba(200, 210, 180, 0.25);
+            padding: 15px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            font-size: 0.8em;
+            color: #9a8e78;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 太极符号 -->
+        <div class="taiji">☯</div>
+        <h1>玄凌阁问道</h1>
+        <p class="subtitle">山 高 水 长  ·  有 问 即 答</p>
+        <div class="divider"></div>
+
+        <!-- 咨询表单 -->
+        <form id="consult-form">
+            <label for="message">请述心中疑惑 <span>*</span></label>
+            <textarea id="message" placeholder="尽可详言，字字皆入吾耳..." required></textarea>
+
+            <label for="email">您的邮箱 <span>*</span></label>
+            <input type="email" id="email" placeholder="必填，用于回复" required>
+
+            <button type="submit" id="submit-btn">呈 递 疑 问</button>
+        </form>
+
+        <!-- 提交成功提示 -->
+        <div id="success-msg">
+            ☯ 疑问已随清风送出 ☯<br>我会尽速回信至您的邮箱。
+        </div>
+        <div class="footer-note">— 静候回音 —</div>
+    </div>
+
+    <!-- 引入 EmailJS -->
+    <script type="text/javascript"
+            src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+    </script>
+    <script>
+        (function() {
+            // 用你的 PUBLIC KEY 替换下面引号里的内容
+            emailjs.init("HAFy3igNzdSfaJQ2W");
+        })();
+
+        document.getElementById('consult-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const message = document.getElementById('message').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const now = new Date();
+            const timeStr = now.toLocaleString('zh-CN', { hour12: false });
+
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = '递送中...';
+
+            const templateParams = {
+                time: timeStr,
+                message: message,
+                email: email
+            };
+
+            // 用你的 SERVICE ID 和 TEMPLATE ID 替换下面两个参数
+            emailjs.send('service_vzh3v4b', 'template_rp6crgq', templateParams)
+                .then(function(response) {
+                    console.log('SUCCESS!', response);
+                    document.getElementById('consult-form').style.display = 'none';
+                    document.getElementById('success-msg').style.display = 'block';
+                }, function(error) {
+                    console.log('FAILED...', error);
+                    alert('递送失败，请稍后再试，亦可直接传书与我。');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = '呈 递 疑 问';
+                });
+        });
+    </script>
+</body>
+</html>
